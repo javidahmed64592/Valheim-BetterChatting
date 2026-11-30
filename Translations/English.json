@@ -1,11 +1,9 @@
 {
   "betterchatting_hint_everyone": "Say to everyone... ($1 to change)",
   "betterchatting_hint_nearby": "Say to players nearby... ($1 to change)",
-  "betterchatting_hint_shout": "Shout to everyone... ($1 to change)",
   "betterchatting_mode": "Chatting to: $1",
   "betterchatting_mode_everyone": "everyone",
   "betterchatting_mode_nearby": "players nearby",
-  "betterchatting_mode_shout": "everyone, shouting",
   "betterchatting_whisper_to": "To $1",
   "betterchatting_whisper_tag": "(whisper)",
   "betterchatting_whisper_usage": "Whisper with /w <player> <message>",

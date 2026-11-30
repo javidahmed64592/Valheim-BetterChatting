@@ -40,17 +40,13 @@ internal static class ChatSender
             return false;
         }
 
-        switch (ChatModes.Current)
+        if (ChatModes.Current != ChatMode.Everyone)
         {
-            case ChatMode.Everyone:
-                SendEveryone(text);
-                return true;
-            case ChatMode.Shout:
-                Chat.instance?.SendText(Talker.Type.Shout, text);
-                return true;
-            default:
-                return false;
+            return false;
         }
+
+        SendEveryone(text);
+        return true;
     }
 
     /// <summary>A normal message to every player, wherever they are.</summary>

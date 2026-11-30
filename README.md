@@ -16,15 +16,14 @@ While someone with the mod has their chat box open, an animated "..." bubble flo
 
 Messages go to **everyone** on the server by default, in normal text. Press **Tab** in an empty chat box to switch for the session:
 
-| Mode | Reaches | Looks like |
-| ---- | ------- | ---------- |
-| Everyone | Every player | Normal chat |
-| Nearby | Players within 25 metres (vanilla chat) | Normal chat |
-| Shout | Every player | Yellow |
+| Mode | Reaches |
+| ---- | ------- |
+| Everyone | Every player on the server |
+| Nearby | Players within 25 metres (vanilla chat) |
 
 The chat box says who your message will go to. To pick for a single message, start it with:
 
-- `/a` for everyone, `/n` for players nearby, `/s` to shout.
+- `/a` for everyone, `/n` for players nearby, or `/s` to shout to everyone in yellow.
 - `/w <player> <message>` to **whisper** to one player only. Tab completes their name. Vanilla's whisper went to anyone within 5 metres instead.
 
 ## Characters and Case

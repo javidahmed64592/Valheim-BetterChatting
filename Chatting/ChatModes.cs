@@ -16,14 +16,11 @@ internal enum ChatMode
 
     /// <summary>Players within 25 metres, as vanilla chat.</summary>
     Nearby = 1,
-
-    /// <summary>Every player on the server, in yellow, as vanilla's /s.</summary>
-    Shout = 2,
 }
 
 /// <summary>
 /// The chat mode: which players a message without a prefix reaches. It starts as the configured default each session
-/// and the mode key cycles it while the chat is open. The chat box's placeholder text says the current mode.
+/// and the mode key switches it while the chat is open. The chat box's placeholder text says the current mode.
 /// </summary>
 internal static class ChatModes
 {
@@ -36,8 +33,8 @@ internal static class ChatModes
     public static void BindConfig(ConfigFile config)
     {
         _default = config.Bind("Chat", "DefaultMode", ChatMode.Everyone,
-            "Who a message without a prefix goes to: Everyone (every player, normal text), Nearby (players within 25 metres, "
-            + "as vanilla) or Shout (every player, in yellow). /a, /n, /s and /w pick one for a single message.");
+            "Who a message without a prefix goes to: Everyone (every player) or Nearby (players within 25 metres, as vanilla). "
+            + "/a and /n pick one for a single message, /s shouts and /w whispers to one player.");
         _cycleKey = KeyBinding.Bind(config, "Chat", "Change Mode", KeyCode.Tab, KeyModifier.None,
             "While the chat box is open and you haven't started a command, changes who your messages go to for this session.");
     }
@@ -53,12 +50,7 @@ internal static class ChatModes
         string text = chat.m_input.text;
         if (_cycleKey.IsDown() && (string.IsNullOrEmpty(text) || text[0] != '/'))
         {
-            _current = Current switch
-            {
-                ChatMode.Everyone => ChatMode.Nearby,
-                ChatMode.Nearby => ChatMode.Shout,
-                _ => ChatMode.Everyone,
-            };
+            _current = Current == ChatMode.Everyone ? ChatMode.Nearby : ChatMode.Everyone;
             chat.AddString(Localization.instance.Localize("$betterchatting_mode", Name(Current)));
         }
 
@@ -73,12 +65,7 @@ internal static class ChatModes
             return;
         }
 
-        string token = Current switch
-        {
-            ChatMode.Nearby => "$betterchatting_hint_nearby",
-            ChatMode.Shout => "$betterchatting_hint_shout",
-            _ => "$betterchatting_hint_everyone",
-        };
+        string token = Current == ChatMode.Nearby ? "$betterchatting_hint_nearby" : "$betterchatting_hint_everyone";
         string hint = Localization.instance.Localize(token, _cycleKey.ToString());
         if (placeholder.text != hint)
         {
@@ -88,11 +75,6 @@ internal static class ChatModes
 
     private static string Name(ChatMode mode)
     {
-        return Localization.instance.Localize(mode switch
-        {
-            ChatMode.Nearby => "$betterchatting_mode_nearby",
-            ChatMode.Shout => "$betterchatting_mode_shout",
-            _ => "$betterchatting_mode_everyone",
-        });
+        return Localization.instance.Localize(mode == ChatMode.Nearby ? "$betterchatting_mode_nearby" : "$betterchatting_mode_everyone");
     }
 }
