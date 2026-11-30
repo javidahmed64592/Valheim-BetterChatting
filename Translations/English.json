@@ -1,0 +1,17 @@
+{
+  "betterchatting_hint_everyone": "Say to everyone... ($1 to change)",
+  "betterchatting_hint_nearby": "Say to players nearby... ($1 to change)",
+  "betterchatting_hint_shout": "Shout to everyone... ($1 to change)",
+  "betterchatting_mode": "Chatting to: $1",
+  "betterchatting_mode_everyone": "everyone",
+  "betterchatting_mode_nearby": "players nearby",
+  "betterchatting_mode_shout": "everyone, shouting",
+  "betterchatting_whisper_to": "To $1",
+  "betterchatting_whisper_tag": "(whisper)",
+  "betterchatting_whisper_usage": "Whisper with /w <player> <message>",
+  "betterchatting_whisper_unknown": "There's no player called $1 on the server",
+  "betterchatting_whisper_self": "You can't whisper to yourself",
+  "betterchatting_typing_one": "$1 is typing...",
+  "betterchatting_typing_two": "$1 and $2 are typing...",
+  "betterchatting_typing_many": "Several people are typing..."
+}
