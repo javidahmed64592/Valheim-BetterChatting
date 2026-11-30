@@ -119,18 +119,19 @@ internal static class Chat_Update_TypingPatch
 /// <summary>
 /// Messages to everyone show in a shout's yellow, so they're easy to tell from nearby chat. They're sent as normal
 /// chat through the game's routed "ChatMessage", with no speaker attached, which vanilla only does for shouts and
-/// pings; so a normal message arriving that way is one to everyone, and is shown as a shout. Players without the mod
-/// see it as normal chat.
+/// pings; so a normal message arriving that way is one to everyone, and is shown as a shout, marked to keep its case.
+/// Players without the mod see it as normal chat.
 /// </summary>
 [HarmonyPatch(typeof(Chat), nameof(Chat.OnNewChatMessage))]
 [Feature(Features.Modes)]
 internal static class Chat_OnNewChatMessage_EveryonePatch
 {
-    private static void Prefix(GameObject go, ref Talker.Type type)
+    private static void Prefix(GameObject go, ref Talker.Type type, ref string text)
     {
         if (go == null && type == Talker.Type.Normal)
         {
             type = Talker.Type.Shout;
+            text = ChatText.EveryoneMark + text;
         }
     }
 }
@@ -172,7 +173,7 @@ internal static class Chat_OnNewChatMessage_CharactersPatch
     }
 }
 
-/// <summary>Shouts keep their case in the chat window, and private whispers keep theirs and are marked.</summary>
+/// <summary>Messages to everyone keep their case in the chat window, and private whispers keep theirs and are marked.</summary>
 [HarmonyPatch]
 [Feature(Features.Case)]
 internal static class Terminal_AddString_CasePatch

@@ -18,7 +18,7 @@ Messages go to **everyone** on the server by default, in yellow so you can tell 
 
 | Mode | Reaches | Looks like |
 | ---- | ------- | ---------- |
-| Everyone | Every player on the server | Yellow, like a shout |
+| Everyone | Every player on the server | Yellow, in your own letter case |
 | Nearby | Players within 25 metres (vanilla chat) | White |
 
 The chat box says who your message will go to. To pick for a single message, start it with:
@@ -29,12 +29,12 @@ The chat box says who your message will go to. To pick for a single message, sta
 ## Characters and Case
 
 - `<` and `>` show up as typed. Vanilla removes them so nobody can send formatting codes; here they can't form one either.
-- Shouts keep their letter case, and whispers aren't forced into lower case.
+- Messages to everyone keep your letter case, while `/s` shouts are in capitals as in vanilla, so you can tell them apart. Whispers aren't forced into lower case.
 - The chat window stays open for 10 seconds after a new message, instead of 3.
 
 ## Configuration
 
-Settings are in `BepInEx/config/javidahmed64592.betterchatting.cfg`: the default mode, the mode key, how long the chat stays open, shout case and the typing indicator.
+Settings are in `BepInEx/config/javidahmed64592.betterchatting.cfg`: the default mode, the mode key, how long the chat stays open and the typing indicator.
 
 ## Compatibility
 
