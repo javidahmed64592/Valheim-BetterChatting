@@ -4,7 +4,7 @@
 
 # BetterChatting
 
-Chat that reaches your friends: see when someone is typing, talk to everyone without shouting, whisper privately, and type any character.
+Chat that reaches your friends: see when someone is typing, talk to everyone at any distance, whisper privately, and type any character.
 
 In vanilla Valheim, normal chat only reaches players within 25 metres and the chat window closes after 3 seconds, so it's easy to miss a message. Shouting reaches everyone but writes it in capitals. BetterChatting fixes that and shows you who's in the middle of typing.
 
@@ -14,12 +14,12 @@ While someone with the mod has their chat box open, an animated "..." bubble flo
 
 ## Who You Talk To
 
-Messages go to **everyone** on the server by default, in normal text. Press **Tab** in an empty chat box to switch for the session:
+Messages go to **everyone** on the server by default, in yellow so you can tell them from nearby chat. Press **Tab** in an empty chat box to switch for the session:
 
-| Mode | Reaches |
-| ---- | ------- |
-| Everyone | Every player on the server |
-| Nearby | Players within 25 metres (vanilla chat) |
+| Mode | Reaches | Looks like |
+| ---- | ------- | ---------- |
+| Everyone | Every player on the server | Yellow, like a shout |
+| Nearby | Players within 25 metres (vanilla chat) | White |
 
 The chat box says who your message will go to. To pick for a single message, start it with:
 
@@ -38,7 +38,7 @@ Settings are in `BepInEx/config/javidahmed64592.betterchatting.cfg`: the default
 
 ## Compatibility
 
-- Players without the mod can still chat with you. They see your Everyone messages as normal chat and your whispers as vanilla whispers, but don't see typing bubbles and still lose `<` and `>`.
+- Players without the mod can still chat with you. They see your Everyone messages as normal white chat and your whispers as vanilla whispers, but don't see typing bubbles and still lose `<` and `>`.
 - The server doesn't need the mod.
 - Other mods that change the chat window or chat messages may conflict with this mod.
 - If a game update breaks part of the mod, that part turns off on its own and the log says which one; the rest keeps working.

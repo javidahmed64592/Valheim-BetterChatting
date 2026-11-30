@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
     <AssemblyName>BetterChatting</AssemblyName>
-    <Description>Chat that reaches your friends: see when someone is typing, talk to everyone without shouting, whisper privately, and type any character.</Description>
+    <Description>Chat that reaches your friends: see when someone is typing, talk to everyone at any distance, whisper privately, and type any character.</Description>
     <Version>0.1.0</Version>
     <LangVersion>latest</LangVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

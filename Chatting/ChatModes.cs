@@ -11,7 +11,7 @@ namespace BetterChatting.Chatting;
 /// <summary>Who a message without a prefix goes to.</summary>
 internal enum ChatMode
 {
-    /// <summary>Every player on the server, in normal white text.</summary>
+    /// <summary>Every player on the server, shown in a shout's yellow.</summary>
     Everyone = 0,
 
     /// <summary>Players within 25 metres, as vanilla chat.</summary>

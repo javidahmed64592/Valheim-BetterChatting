@@ -1,6 +1,6 @@
 {
   "name": "BetterChatting",
-  "description": "Chat that reaches your friends: see when someone is typing, talk to everyone without shouting, whisper privately, and type any character.",
+  "description": "Chat that reaches your friends: see when someone is typing, talk to everyone at any distance, whisper privately, and type any character.",
   "version_number": "0.1.0",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2360",
