@@ -8,3 +8,4 @@
 - **`<` and `>`** show in messages instead of being removed, without allowing formatting codes.
 - **Letter case:** messages to everyone keep your case, while `/s` shouts stay in capitals, so the two are easy to tell apart. Private whispers aren't lower-cased.
 - **The chat window** stays open 10 seconds after a message instead of 3. Setting: `HideDelay`.
+- **Settings apply live:** saving the config file applies the changes straight away, without a restart. The log lists the settings that changed.

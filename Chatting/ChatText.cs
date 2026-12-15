@@ -1,5 +1,8 @@
 using BepInEx.Configuration;
 
+using BetterChatting.Core;
+using BetterChatting.Patches;
+
 namespace BetterChatting.Chatting;
 
 /// <summary>
@@ -37,6 +40,15 @@ internal static class ChatText
         _hideDelay = config.Bind("Chat", "HideDelay", 10f,
             new ConfigDescription("Seconds the chat window stays open after a new message (3 in vanilla).",
                 new AcceptableValueRange<float>(1f, 60f)));
+
+        // The chat copies it when it starts; a change while playing is copied straight away.
+        _hideDelay.SettingChanged += (_, _) =>
+        {
+            if (Chat.instance != null && SafePatcher.IsOn(Features.HideDelay))
+            {
+                Chat.instance.m_hideDelay = HideDelay;
+            }
+        };
     }
 
     public static float HideDelay => _hideDelay.Value;

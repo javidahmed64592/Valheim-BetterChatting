@@ -35,6 +35,7 @@ The chat box says who your message will go to. To pick for a single message, sta
 ## Configuration
 
 Settings are in `BepInEx/config/javidahmed64592.betterchatting.cfg`: the default mode, the mode key, how long the chat stays open and the typing indicator.
+Changes saved to the file apply straight away.
 
 ## Compatibility
 
