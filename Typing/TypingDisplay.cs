@@ -134,7 +134,10 @@ internal static class TypingDisplay
         }
     }
 
-    /// <summary>The "is typing" line, sitting on top of the chat window's top-left corner.</summary>
+    /// <summary>
+    /// The "is typing" line, sitting on top of the chat's text. Not of its window: the game's chat window object covers
+    /// the whole screen.
+    /// </summary>
     private static void UpdateLine(Chat chat, HashSet<long> typing)
     {
         string text = TypingIndicator.ShowLine ? LineText(typing) : null;
@@ -154,15 +157,22 @@ internal static class TypingDisplay
         }
 
         Vector3[] corners = new Vector3[4];
-        chat.m_chatWindow.GetWorldCorners(corners);
-        _line.rectTransform.position = corners[1];
+        chat.m_output.rectTransform.GetWorldCorners(corners);
+        Vector3 position = corners[1];
+        if (chat.IsChatDialogWindowVisible() && chat.m_output.textInfo.characterCount > 0)
+        {
+            // A long chat grows out of the top of its box.
+            position.y = Mathf.Max(position.y, chat.m_output.transform.TransformPoint(chat.m_output.textBounds.max).y);
+        }
+
+        _line.rectTransform.position = position;
         _line.text = text;
         _line.gameObject.SetActive(true);
     }
 
     private static bool CreateLine(Chat chat)
     {
-        if (chat.m_chatWindow == null || chat.m_output == null)
+        if (chat.m_output == null)
         {
             return false;
         }
