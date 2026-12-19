@@ -25,7 +25,8 @@ None, apart from the settings.
 - **Whispers are private.** The game's whisper goes to everyone within 5 metres.
 - **Letter case stays as typed.** Everyone messages are yellow like shouts, and only real shouts are in capitals.
 - **The chat stays open for 10 seconds by default** after the last message.
-- **Who is typing** shows as a bubble above players within 50 metres, and as a line above the chat for anyone, however far away. Typing a command doesn't count.
+- **Who is typing** shows as a "Typing..." bubble above players within 50 metres, and as a line above the chat for anyone, however far away. Typing a command doesn't count.
+  - The bubble is a word because three dots alone are a few pixels wide and easy to miss. Its dots count from one to three; the ones not yet shown are there but invisible, so the centred word doesn't move.
 
 ## Good to Know
 

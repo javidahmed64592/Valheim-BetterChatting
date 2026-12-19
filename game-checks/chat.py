@@ -93,17 +93,17 @@ def typing_line(player):
 
 
 def bubbles(player):
-    """Return the dots above heads."""
-    return [text for text in texts(player) if text["text"] and set(text["text"]) == {"."}]
+    """Return the "Typing..." bubbles above heads."""
+    return [text for text in texts(player) if text["text"].startswith("Typing.")]
 
 
 def check_typing_nearby(game, second):
-    """While someone near types, there are dots above their head and a line above the chat."""
+    """While someone near types, "Typing..." is above their head and a line above the chat."""
     game.look_at(next(thing for thing in game.find("Player") if thing.get("name") == "Second"))
     open_chat(second)
     line = game.wait_until(lambda: typing_line(game), "the typing line")
     game.expect(line["text"] == "Second is typing...", f"it says {line['text']!r}")
-    game.wait_until(lambda: bubbles(game), "dots above Second's head")
+    game.wait_until(lambda: bubbles(game), "a bubble above Second's head")
 
     second.press("Escape")
     game.wait_until(lambda: not typing_line(game) and not bubbles(game), "both to go away")
@@ -129,7 +129,7 @@ def check_typing_far_away(game, second):
     go(second, 300)
     open_chat(second)
     game.wait_until(lambda: typing_line(game), "the typing line")
-    game.expect(not bubbles(game), "there shouldn't be dots")
+    game.expect(not bubbles(game), "there shouldn't be a bubble")
     second.press("Escape")
 
 

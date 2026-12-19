@@ -7,7 +7,7 @@ using UnityEngine;
 namespace BetterChatting.Typing;
 
 /// <summary>
-/// Shows who is typing: an animated "..." bubble above each typing player nearby, made from the game's own chat bubble
+/// Shows who is typing: an animated "Typing..." bubble above each typing player nearby, made from the game's own chat bubble
 /// so it looks like their messages, and a "&lt;name&gt; is typing..." line just above the chat window for anyone
 /// typing, however far away. A player's bubble steps aside while their last message is still showing.
 /// </summary>
@@ -48,7 +48,7 @@ internal static class TypingDisplay
     {
         Camera camera = Utils.GetMainCamera();
         Player local = Player.m_localPlayer;
-        string dots = new('.', 1 + ((int)(Time.time * 3f) % 3));
+        string bubbleText = BubbleText(Localization.instance.Localize("$betterchatting_typing_bubble"), (int)(Time.time * 3f));
         foreach (long peer in typing)
         {
             Player player = Chatting.ChatSender.PlayerOf(peer);
@@ -75,7 +75,7 @@ internal static class TypingDisplay
             {
                 screen.z = Mathf.Min(screen.z, 100f);
                 bubble.Gui.transform.position = screen;
-                bubble.Text.text = dots;
+                bubble.Text.text = bubbleText;
             }
         }
 
@@ -116,9 +116,23 @@ internal static class TypingDisplay
         }
 
         text.color = new Color(1f, 1f, 1f, 0.85f);
+        text.richText = true;
         bubble = new Bubble(gui, text);
         Bubbles[peer] = bubble;
         return bubble;
+    }
+
+    /// <summary>
+    /// Returns the bubble's text at a step of its animation: the word with one, two or three dots, three steps a second.
+    /// The dots not yet shown are there but invisible, so that the centred word stays where it is while they count.
+    /// </summary>
+    /// <param name="word">The word before the dots, in the player's language.</param>
+    /// <param name="step">How many steps the animation has taken.</param>
+    public static string BubbleText(string word, int step)
+    {
+        int shown = 1 + (step % 3);
+        string hidden = shown < 3 ? $"<alpha=#00>{new string('.', 3 - shown)}" : "";
+        return word + new string('.', shown) + hidden;
     }
 
     private static void Hide(long peer)
