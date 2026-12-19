@@ -4,7 +4,7 @@ Each check sets a scene up with what chat.py does and saves a picture to images/
 it, and start a new session for them, so that the chat has nothing from earlier in it. In Valheim-BetterChatting, run
 `devharness --profile Dev check game-checks/screenshots.py --use bin/Release/BetterChatting.dll --size 1600x900`.
 
-The dots are small on the whole screen, so the README's typing picture is cut down to Second and the chat with
+To show the bubble and the chat larger, the README's typing picture is cut down to them with
 `magick images/typing.png -crop 1300x500+300+390 +repage images/typing.png`.
 """
 
@@ -27,7 +27,7 @@ PLACE = (-283, 283)  # Flat and open, away from the start stones.
 
 
 def before_each(game, second, third):
-    """Stand together in the open, at midday in clear weather, with the chat closed."""
+    """Stand together in the open and unhurt, alone, at midday in clear weather, with the chat closed."""
     if not chat.start:
         chat.start.update(game.state())
         chat.start["position"] = [PLACE[0], chat.start["position"][1], PLACE[1]]
@@ -35,6 +35,9 @@ def before_each(game, second, third):
             player.cheat("god", True)
             player.cheat("ghost", True)
     chat.before_each(game, second, third)
+    for player in (game, second, third):
+        player.console("heal")
+    game.console("killall")  # Greylings watching from the trees, say.
     game.console("tod 0.5")
     game.console("env Clear")
 
@@ -60,7 +63,7 @@ def zoom(game, out):
 
 
 def check_typing(game, second, third):
-    """Dots above the head of someone typing nearby, and who is typing above the chat."""
+    """"Typing..." above the head of someone typing nearby, and who is typing above the chat."""
     chat.go(third, -40)
     chat.go(second, 4)
     second.look_at(find_player(second, "Harness"))
@@ -72,10 +75,10 @@ def check_typing(game, second, third):
     time.sleep(6)  # Words above a head go after 5 seconds, and the chat window after 10.
     chat.open_chat(second)
     second.controls.type("Wait for me at the")
-    game.wait_until(lambda: chat.typing_line(game) and chat.bubbles(game), "the dots and the typing line")
+    game.wait_until(lambda: chat.typing_line(game) and chat.bubbles(game), "the bubble and the typing line")
     time.sleep(1)
     # The dots count from one to three, a third of a second each: take the picture on three.
-    game.wait_until(lambda: any(text["text"] == "..." for text in chat.bubbles(game)), "three dots", timeout=2)
+    game.wait_until(lambda: any(text["text"] == "Typing..." for text in chat.bubbles(game)), "three dots", timeout=2)
     game.screenshot(IMAGES / "typing.png")
     second.press("Escape")
 
@@ -85,7 +88,7 @@ def check_chat_modes(game, second, third):
     chat.go(second, 300)
     x, y, z = chat.start["position"]
     third.move([x + 12, y, z - 4])
-    zoom(game, 3)
+    zoom(game, 4)
     game.look_at([x + 30, y + 2, z])
     chat.say(second, "Found a crypt in the swamp, come and see!")
     chat.line_with(game, "Found a crypt")

@@ -10,7 +10,7 @@ In vanilla Valheim, normal chat only reaches players within 25 metres and the ch
 
 ## Typing
 
-While someone with the mod has their chat box open, an animated "..." bubble floats above their head, and "Name is typing..." shows above your chat window wherever they are.
+While someone with the mod has their chat box open, an animated "Typing..." bubble floats above their head, and "Name is typing..." shows above your chat window wherever they are.
 
 ![Typing](https://github.com/javidahmed64592/Valheim-BetterChatting/raw/main/images/typing.png)
 
